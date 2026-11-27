@@ -19,7 +19,7 @@
 <!-- La imagen al compartir el enlace (propuesta A elegida por Álvaro
      27/07). URL ABSOLUTA a propósito: Open Graph no admite rutas
      relativas, y sin ella Discord y WhatsApp no la encuentran. -->
-<meta property="og:image" content="https://allchat.es/og-imagen-en-v2.jpg">
+<meta property="og:image" content="https://allchat.es/og-imagen-en-v3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
@@ -27,7 +27,7 @@
 <!-- summary_large_image, no summary: con summary la imagen sale
      pequeña y recortada en cuadrado -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://allchat.es/og-imagen-en-v2.jpg">
+<meta name="twitter:image" content="https://allchat.es/og-imagen-en-v3.jpg">
 <meta name="twitter:image:alt" content="AllChat: language won't hold you back. A Discord chat where you type in English and AllChat offers your sentence corrected and translated into Spanish.">
 <meta name="twitter:title" content="AllChat: language won't hold you back">
 <meta name="twitter:description" content="Corrects and translates what you type in games and chats on Windows, without leaving the window. Prediction learns from you, 100% on your PC.">
@@ -114,7 +114,7 @@
   .marca:hover { transform: translateY(-1px); filter: brightness(1.12); }
   .marca:active { transform: translateY(0); }
   .marca .all { color: var(--teal); }
-  nav .enlaces { display: flex; gap: 16px; font-size: .85rem; flex-wrap: wrap; justify-content: flex-end; }
+  nav .enlaces { display: flex; gap: 13px; font-size: .85rem; flex-wrap: wrap; justify-content: flex-end; }
   nav .enlaces a { color: var(--atenuado); text-decoration: none; white-space: nowrap; }
   nav .enlaces a:hover { color: var(--teal); }
   /* el botón de descargar, pequeño y siempre a la vista (maqueta 02/09) */
@@ -1135,6 +1135,143 @@
   }
 
 </style>
+<style id="oferta-css">
+  /* ================================================================
+     LA OFERTA DE NAVIDAD (votada el 27/11: la cinta B). Del 1/12 00:00
+     al 21/12 23:59:59 de Madrid, y SOLO si el servidor dice que esta
+     viva (GET /oferta). Color liso, la paleta de la web, y UNA sola
+     animacion (la cinta), que es CSS puro: el reloj no anima nada.
+     ================================================================ */
+  html:not(.oferta-viva) [data-oferta] { display: none !important; }
+
+  /* ---------- las piezas comunes de la cinta ---------- */
+  .oc { position: relative; font-size: .86rem; line-height: 1.25; color: var(--texto); }
+  .oc-leer { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .oc-ventana { flex: 1 1 0; min-width: 0; overflow: hidden; display: flex; align-items: center; }
+  .oc-pista { display: flex; flex: none; width: max-content; animation: oferta-corre 46s linear infinite; }
+  .oc-vuelta { display: flex; flex: none; min-width: 100vw; justify-content: space-around; }
+  .oc-grupo { display: flex; flex: none; align-items: center; }
+  .oc-grupo > span { white-space: nowrap; }
+  .oc-n, .oc-nombre { font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: .74rem; }
+  .oc-sep { flex: none; width: 6px; height: 6px; margin: 0 22px; background: currentColor; opacity: .5; transform: rotate(45deg); }
+  .oc-copo { flex: none; }
+  @keyframes oferta-corre { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .oc.en-pausa .oc-pista { animation-play-state: paused; }
+  .oc-cajas { display: flex; gap: 5px; }
+  .oc-caja {
+    min-width: 44px; padding: 3px 5px 4px; text-align: center; line-height: 1.1;
+    background: var(--fondo); border: 1px solid var(--borde); border-radius: 8px;
+  }
+  .oc-caja b { display: block; font-family: Consolas, monospace; font-variant-numeric: tabular-nums; font-size: 1rem; color: var(--teal); }
+  .oc-caja span { font-size: .56rem; letter-spacing: .06em; text-transform: uppercase; color: var(--atenuado); }
+
+  /* ---------- la cinta, DEBAJO de la cabecera; al bajar se queda pegada arriba ---------- */
+  .oferta-b { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; gap: 14px; padding: 7px 24px; background: var(--panel); border-bottom: 1px solid var(--borde); }
+  .oferta-b .oc-nombre {
+    flex: none; display: flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px;
+    background: var(--teal); color: #0c1017; white-space: nowrap; font-size: .7rem;
+  }
+  .oferta-b .oc-ventana { align-self: stretch; }
+  .oferta-b .oc-grupo .oc-n, .oferta-b .oc-grupo .oc-sep.sn,
+  .oferta-b .oc-grupo .oc-h, .oferta-b .oc-grupo .oc-sep.sh { display: none; }
+  .ob-fijo { flex: none; display: flex; align-items: center; gap: 12px; }
+  .ob-hasta { color: var(--atenuado); font-size: .8rem; white-space: nowrap; }
+  .ob-boton {
+    flex: none; color: var(--teal); border: 1px solid rgba(75,225,195,.55); border-radius: 9px;
+    padding: 7px 14px; font-size: .85rem; font-weight: 700; text-decoration: none; white-space: nowrap;
+    transition: background .18s ease;
+  }
+  .ob-boton:hover { background: rgba(75,225,195,.1); }
+  .oc-pausa {
+    flex: none; width: 30px; height: 30px; display: grid; place-items: center; cursor: pointer;
+    border: 1px solid var(--borde); border-radius: 8px; background: transparent; color: var(--atenuado);
+  }
+  .oc-pausa:hover { color: var(--teal); border-color: var(--teal); }
+  .oc-pausa .ic-seguir, .oc.en-pausa .oc-pausa .ic-pausa { display: none; }
+  .oc.en-pausa .oc-pausa .ic-seguir { display: block; }
+
+  /* ---------- la tarjeta de Premium mientras dura la oferta ---------- */
+  .plan .oferta-etq {
+    align-self: flex-start; max-width: 100%; margin-top: 9px; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid rgba(75,225,195,.55); color: var(--teal);
+    font-size: .6rem; font-weight: 700; letter-spacing: .06em; line-height: 1.5;
+  }
+  html.oferta-viva.oferta-anual .plan .oferta-etq { visibility: hidden; }
+  html.oferta-viva:not(.oferta-anual) #cada-premium,
+  html.oferta-viva:not(.oferta-anual) #equivale-premium { color: var(--texto); }
+
+  @media (max-width: 1040px) {
+    /* dos lineas. Arriba lo que corre; debajo, la cuenta atras y el boton */
+    .oferta-b { flex-wrap: wrap; gap: 6px 10px; padding: 6px 24px 8px; }
+    .oferta-b .oc-nombre, .ob-hasta { display: none; }
+    .oferta-b .oc-grupo .oc-n, .oferta-b .oc-grupo .oc-h { display: inline; }
+    .oferta-b .oc-grupo .oc-sep.sn, .oferta-b .oc-grupo .oc-sep.sh { display: block; }
+    .oferta-b .oc-grupo .oc-n { color: var(--teal); }
+    .oferta-b .oc-ventana { flex: 1 1 100%; min-height: 24px; margin: 0 -24px; }
+    .ob-fijo { flex: 1 1 100%; justify-content: flex-start; gap: 8px 12px; }
+    .oferta-b .oc-pausa { margin-left: auto; }
+    .oferta-b .oc-caja { min-width: 38px; }
+    .ob-boton { padding: 7px 12px; }
+  }
+  /* moviles estrechos (344, 360): margen de 16, cajas y huecos mas justos; y si aun asi no cabe, baja de linea en vez de salirse */
+  @media (max-width: 400px) {
+    .oferta-b { padding: 6px 16px 8px; }
+    .oferta-b .oc-ventana { margin: 0 -16px; }
+    .ob-fijo { flex-wrap: wrap; gap: 6px 8px; }
+    .oferta-b .oc-cajas { gap: 4px; }
+    .oferta-b .oc-caja { min-width: 34px; padding: 3px 3px 4px; }
+    .ob-boton { padding: 7px 10px; }
+  }
+  @media (max-width: 760px) {
+    .oc-sep { margin: 0 16px; }
+  }
+  .oc b { font-weight: 700; white-space: nowrap; }
+  .oferta-b .oc-t b { color: var(--teal); }
+  .oc-pausa:focus-visible, .ob-boton:focus-visible { outline: 2px solid var(--teal); outline-offset: -3px; }
+  /* quien pide menos movimiento: la cinta, quieta y entera */
+  @media (prefers-reduced-motion: reduce) {
+    .oc-pista { animation: none; width: auto; flex: 1 1 auto; min-width: 0; }
+    .oc-vuelta { min-width: 0; flex: 1 1 auto; justify-content: flex-start; }
+    .oc-vuelta + .oc-vuelta, .oc-grupo + .oc-grupo, .oc-sep, .oc-pausa { display: none !important; }
+    .oc-grupo { flex: 1 1 auto; min-width: 0; flex-wrap: wrap; gap: 2px 16px; padding: 7px 16px; }
+    .oc-grupo > span { white-space: normal; }
+  }
+</style>
+<style id="nieve-css">
+  /* ================================================================
+     LA NIEVE DE NAVIDAD (votada el 27/11: la A, nevada de vez en
+     cuando). Sale y se va con la oferta. Va DETRAS de todo lo que se
+     lee: la capa tiene z-index 0 y las secciones, la cabecera y la
+     cinta van por encima. No se puede pulsar. Cada copo solo anima
+     transform y opacity. Color liso, blanco frio. En el movil, nada.
+     ================================================================ */
+  .nv-capa {
+    position: absolute; left: 0; top: var(--nv-arriba, 0px); width: 100%; height: var(--nv-alto, 100vh); z-index: 0;
+    overflow: hidden; pointer-events: none; contain: layout style paint;
+  }
+  /* un copo es un disco liso, grande y apagado: asi no se confunde con un punto ni con un asterisco */
+  .nv-copo {
+    position: absolute; top: 0; left: var(--x); width: var(--t); height: var(--t);
+    border-radius: 50%; background: #e8edf4;
+    pointer-events: none; opacity: 0; will-change: transform, opacity;
+    /* dos animaciones en el MISMO elemento: caer (transform) y mecerse (translate, que se suma a la otra) */
+    animation: nv-cae var(--dur) linear var(--ret) 1 both, nv-mece var(--mec) ease-in-out var(--ret) infinite alternate;
+  }
+  @keyframes nv-cae {
+    0%   { transform: translate3d(0, var(--y0), 0); opacity: 0; }
+    14%  { opacity: var(--o); }
+    82%  { opacity: var(--o); }
+    100% { transform: translate3d(0, var(--y1), 0); opacity: 0; }
+  }
+  @keyframes nv-mece {
+    from { translate: calc(var(--v) * -1) 0; }
+    to   { translate: var(--v) 0; }
+  }
+  /* si la pagina cambia de forma a media nevada, los copos se apagan (medio segundo) en vez de quedarse donde ya no toca */
+  .nv-adios { opacity: 0; transition: opacity .5s linear; }
+  /* quien pide menos movimiento: no cae nada */
+  @media (prefers-reduced-motion: reduce) { .nv-capa { display: none !important; } }
+</style>
 </head>
 <body>
 
@@ -1185,7 +1322,7 @@
               font-family="Consolas, 'Courier New', monospace" font-weight="bold"
               font-size="58" fill="#4be1c3">[ALL]</text>
       </svg>
-      <span><span class="all">All</span>Chat</span>
+      <span><span class="all">ALL</span>Chat</span>
     </a>
     <div class="enlaces">
       <a href="#comofunciona">How it works</a>
@@ -1205,6 +1342,18 @@
     </div>
   </div>
 </nav>
+  <!-- OFERTA · PROPUESTA B: cinta con boton, debajo de la cabecera; se queda pegada arriba al bajar -->
+  <div class="oc oferta-b" data-oferta="B" role="region" aria-label="Christmas offer">
+    <span class="oc-nombre" aria-hidden="true"><svg class="oc-copo" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 6L9.5 3.5M12 6l2.5-2.5M12 18l-2.5 2.5M12 18l2.5 2.5"/></svg>Christmas offer</span>
+    <span class="oc-ventana" aria-hidden="true"><span class="oc-pista"><span class="oc-vuelta"><span class="oc-grupo"><span class="oc-n">Christmas offer</span><i class="oc-sep sn"></i><span class="oc-t">Premium at half price for the first month: <b>€2.99</b>. Then €5.99 a month.</span><i class="oc-sep"></i><span class="oc-h">Until 21 December</span><i class="oc-sep sh"></i></span><span class="oc-grupo"><span class="oc-n">Christmas offer</span><i class="oc-sep sn"></i><span class="oc-t">Premium at half price for the first month: <b>€2.99</b>. Then €5.99 a month.</span><i class="oc-sep"></i><span class="oc-h">Until 21 December</span><i class="oc-sep sh"></i></span></span><span class="oc-vuelta"><span class="oc-grupo"><span class="oc-n">Christmas offer</span><i class="oc-sep sn"></i><span class="oc-t">Premium at half price for the first month: <b>€2.99</b>. Then €5.99 a month.</span><i class="oc-sep"></i><span class="oc-h">Until 21 December</span><i class="oc-sep sh"></i></span><span class="oc-grupo"><span class="oc-n">Christmas offer</span><i class="oc-sep sn"></i><span class="oc-t">Premium at half price for the first month: <b>€2.99</b>. Then €5.99 a month.</span><i class="oc-sep"></i><span class="oc-h">Until 21 December</span><i class="oc-sep sh"></i></span></span></span></span>
+    <span class="oc-leer">Christmas offer. Premium at half price for the first month: €2.99. Then €5.99 a month. Until 21 December. It ends on 21 December at 23:59, Madrid time.</span>
+    <div class="ob-fijo">
+      <span class="ob-hasta" aria-hidden="true">Until 21 December</span>
+      <div class="oc-cajas" aria-hidden="true" title="It ends on 21 December at 23:59, Madrid time."><div class="oc-caja"><b data-caja="d">00</b><span data-caja-d>days</span></div><div class="oc-caja"><b data-caja="h">00</b><span>hours</span></div><div class="oc-caja"><b data-caja="m">00</b><span>min</span></div><div class="oc-caja"><b data-caja="s">00</b><span>sec</span></div></div>
+      <a class="ob-boton" href="#planes">See the offer</a>
+      <button class="oc-pausa" type="button" data-oferta-pausa aria-pressed="false" aria-label="Pause the moving banner" title="Pause the moving banner"><svg class="ic-pausa" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5h2.4v9H2.5zM7.1 1.5h2.4v9H7.1z" fill="currentColor"/></svg><svg class="ic-seguir" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.3l7 4.7-7 4.7z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
 
 <!-- 0 · PORTADA -->
 <section class="bloque" id="portada">
@@ -1223,7 +1372,7 @@
           </svg>
         </div>
         <div class="lockup-texto">
-          <div class="lockup-nombre"><span class="all">All</span>Chat</div>
+          <div class="lockup-nombre"><span class="all">ALL</span>Chat</div>
           <div class="lockup-tag">talk to the whole world</div>
         </div>
       </div>
@@ -1523,6 +1672,7 @@
           <div class="para">For talking to the whole world</div>
           <div class="precio"><span id="precio-premium">€5.99</span> <small id="cada-premium">a month</small></div>
           <div class="equivale" id="equivale-premium"></div>
+          <span class="oferta-etq" data-oferta="tarjeta" data-etq>CHRISTMAS · UNTIL DEC 21</span>
           <ul>
             <li>Everything in Free</li>
             <li>Unlimited translation, into 9 languages</li>
@@ -2286,6 +2436,316 @@
 
   demoFrase(); demoAtajo(); demoCorreccion(); demoPrediccion();
   demoAprende(); demoEstilos(); demoLeer();
+</script>
+
+<script id="oferta-js">
+/* ================================================================
+   LA OFERTA DE NAVIDAD (votada el 27/11). Del 1/12 00:00 al 21/12
+   23:59:59 de Madrid. La web PREGUNTA AL SERVIDOR una vez al cargar
+   (GET https://api.allchat.es/oferta) y solo enseña la cinta y el
+   precio de la oferta si contesta que esta viva, con ESTA cifra y ESTA fecha de fin
+   (si no, el precio de siempre: lo que se cobra lo decide el pago).
+   La cuenta atras es una resta contra la fecha fija con la HORA DEL
+   SERVIDOR (no la del visitante): no se guarda, no se reinicia y no se
+   alarga. Un tic por segundo, sin animar nada por cuadro.
+   ================================================================ */
+(function () {
+  const INICIO = Date.parse("2026-12-01T00:00:00+01:00");
+  const FIN    = Date.parse("2026-12-21T23:59:59+01:00");
+  const HASTA  = "2026-12-21T23:59:59+01:00";
+  const CIFRA  = 2.99;
+  const T = {"precio": "€2.99", "cada": "the first month", "despues": "Then €5.99 a month", "quedan_pre": "", "quedan_post": "left", "ultimo_pre": "Last day:", "ultimo_post": "", "dias": "{n} DAYS LEFT", "ultimo": "LAST DAY", "etq": "CHRISTMAS · UNTIL DEC 21", "etq_ultimo": "CHRISTMAS · LAST DAY", "d1": "day", "d": "days", "h": "hours", "m": "min", "s": "sec", "pausa": "Pause the moving banner", "seguir": "Resume the moving banner"};
+  const raiz = document.documentElement;
+
+  let desfase = 0;          // la hora del servidor menos la de este equipo
+  let dice = false;         // el servidor dice que esta viva, con esta cifra y esta fecha
+  const ahora = () => Date.now() + desfase;
+  const MES_NORMAL = PRECIOS.mes;
+  const MES_OFERTA = { premium: T.precio, cada: T.cada, equivale: T.despues, plan: "mensual" };
+  const dos = n => String(n).padStart(2, "0");
+  const poner = (sel, txt) => document.querySelectorAll(sel).forEach(e => { if (e.textContent !== txt) e.textContent = txt; });
+  let viva = null, menor = Infinity, tic = 0;
+
+  // la tarjeta de Premium: en mensual, el precio de la oferta; en anual, lo de siempre
+  function tarjeta() {
+    PRECIOS.mes = viva ? MES_OFERTA : MES_NORMAL;
+    const b = document.querySelector("[data-periodo].activo");
+    const cual = b ? b.dataset.periodo : "mes";
+    raiz.classList.toggle("oferta-anual", cual === "anio");
+    periodo(cual);
+  }
+  document.querySelectorAll("[data-periodo]").forEach(b => b.addEventListener("click", () =>
+    raiz.classList.toggle("oferta-anual", b.dataset.periodo === "anio")));
+
+  // la cinta corre siempre al mismo paso (unos 55 px por segundo), sea ancha o estrecha la pantalla:
+  // se mide UNA vez al salir y al cambiar el ancho, y el movimiento lo sigue haciendo el CSS
+  function paso() {
+    document.querySelectorAll(".oc-pista").forEach(p => {
+      const v = p.firstElementChild;
+      if (v && v.offsetWidth) p.style.animationDuration = Math.max(12, Math.round(v.offsetWidth / 55)) + "s";
+    });
+  }
+  window.addEventListener("resize", paso);
+
+  function pintar() {
+    const t = ahora();
+    const ahoraViva = dice && t >= INICIO && t < FIN + 1000;
+    if (ahoraViva !== viva) {
+      viva = ahoraViva;
+      raiz.classList.toggle("oferta-viva", viva);
+      tarjeta(); paso();
+      // la nieve sale y se va con la oferta
+      document.dispatchEvent(new Event("oferta-cambia"));
+    }
+    if (!viva) { if (t >= FIN + 1000 || !dice) clearInterval(tic); return; }
+    let s = Math.max(0, Math.floor((FIN - t) / 1000));
+    if (s > menor) s = menor; else menor = s;      // la cuenta nunca sube
+    const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sg = s % 60;
+    poner('[data-caja="d"]', dos(d)); poner('[data-caja="h"]', dos(h));
+    poner('[data-caja="m"]', dos(m)); poner('[data-caja="s"]', dos(sg));
+    poner("[data-caja-d]", d === 1 ? T.d1 : T.d);
+    // los dias, contados como en la app (hacia arriba): el ultimo, «ULTIMO DIA»
+    const dias = Math.ceil((s + 1) / 86400);
+    poner("[data-etq]", dias <= 1 ? T.etq_ultimo : T.etq);
+  }
+
+  // parar y seguir: quien no quiere que se mueva, la para
+  document.querySelectorAll("[data-oferta-pausa]").forEach(b => b.addEventListener("click", () => {
+    const parada = b.closest(".oc").classList.toggle("en-pausa");
+    b.setAttribute("aria-pressed", parada ? "true" : "false");
+    b.setAttribute("aria-label", parada ? T.seguir : T.pausa);
+    b.title = parada ? T.seguir : T.pausa;
+  }));
+
+  // lo que contesta el servidor: { oferta: {tipo, hasta, mensual_primer_mes} o null, ahora: "ISO" }
+  function empezar(r) {
+    const o = r && r.oferta, s = r && Date.parse(r.ahora);
+    dice = !!o && o.hasta === HASTA && Math.abs(Number(o.mensual_primer_mes) - CIFRA) < 0.001 && !isNaN(s);
+    if (dice) desfase = s - Date.now();
+    clearInterval(tic);
+    pintar();
+    if (dice && viva !== null) tic = setInterval(pintar, 1000);
+    window.__ofertaLista = true;
+  }
+  // solo la web de verdad pregunta; abierta en local no llama a nadie (una prueba deja la respuesta en __ofertaPrueba)
+  const real = location.hostname === "allchat.es" || location.hostname === "www.allchat.es";
+  if (real && window.fetch) {
+    fetch("https://api.allchat.es/oferta", { cache: "no-store", credentials: "omit" })
+      .then(r => r.ok ? r.json() : null)
+      .then(empezar, () => empezar(null));
+  } else {
+    empezar(real ? null : (window.__ofertaPrueba || null));
+  }
+  if (!real) window.__oferta = { INICIO, FIN, pintar, empezar, reiniciar() { viva = null; menor = Infinity; pintar(); } };
+})();
+</script>
+
+<script id="nieve-js">
+/* ================================================================
+   LA NIEVE DE NAVIDAD (votada el 27/11: la A). Sale y se va con la
+   oferta (la clase oferta-viva, que pone el guion de la oferta). Una
+   nevada de 8 a 10 s cada 30 a 45 s; con los planes a la vista, mas
+   copos, y por los huecos de alrededor de las tarjetas ("Mas copos
+   alrededor"). Los copos son elementos de la propia pagina que mueve
+   el CSS: no hay nada que corra por cuadro. Con «menos movimiento»,
+   con la pestaña tapada y en el movil (hasta 760 px) no cae nada.
+   NINGUN COPO PASA POR DETRAS DE UN TEXTO SUELTO (el que no tiene
+   panel debajo): antes de cada nevada se leen UNA vez esos rectangulos
+   y cada copo recibe una columna y un tramo de caida que no toca
+   ninguno. Las tarjetas de los planes tampoco: detras no se verian.
+   ================================================================ */
+(function () {
+  const TOPE = 28, TOPE_PLANES = 46;                       // copos como mucho a la vez (en el movil, ninguno)
+  const MINIMO = 8;                                        // con menos colocados, esa nevada no sale
+  const NEVADA = { ret: 3, d0: 5, d1: 6.8 };
+  const PRIMERA = 1500;
+  const TRAMO = 150;                                       // un copo necesita al menos este trecho libre de texto (px)
+  const raiz = document.documentElement;
+  const menos = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const estrecha = window.matchMedia("(max-width: 760px)");
+  const azar = (a, b) => a + Math.random() * (b - a);
+
+  let capa = null, forma = null, enMarcha = false, ultima = 0, leido = 0;
+  let tNevada = 0, tFin = 0, tTamano = 0, tAdios = 0, firma = [];
+
+  function quitarCapa() { if (capa) { capa.remove(); capa = null; } }
+  // la capa: un rectangulo de la PAGINA (desde «arriba», de «alto» px). No acompaña al bajar.
+  function nuevaCapa(arriba, alto) {
+    quitarCapa();
+    capa = document.createElement("div");
+    capa.className = "nv-capa";
+    capa.setAttribute("aria-hidden", "true");
+    capa.style.setProperty("--nv-arriba", Math.round(arriba) + "px");
+    capa.style.setProperty("--nv-alto", Math.round(alto) + "px");
+    // justo despues del fondo: por encima de el y por debajo de todo lo demas
+    const fondo = document.querySelector(".fondo");
+    if (fondo) fondo.insertAdjacentElement("afterend", capa);
+    else document.body.insertBefore(capa, document.body.firstChild);
+  }
+
+  // Los textos sueltos (sin panel debajo) que hay entre dos alturas de la ventana. UNA lectura por nevada, nunca por cuadro.
+  // Devuelve rectangulos [izquierda, arriba, derecha, abajo] en px de la ventana, ya con un margen alrededor de cada linea.
+  function textosSueltos(desde, hasta) {
+    const lista = [], visto = new Map(), rango = document.createRange();
+    // ¿tiene debajo un panel que tape los copos? Un panel medio transparente NO cuenta.
+    const entero = el => !el || el === document.body || el === raiz || (+getComputedStyle(el).opacity >= .99 && entero(el.parentElement));
+    const conPanel = el => {
+      if (!el || el === document.body || el === raiz) return false;
+      if (visto.has(el)) return visto.get(el);
+      const s = getComputedStyle(el), c = /rgba?\(([^)]+)\)/.exec(s.backgroundColor), p = c ? c[1].split(",") : null;
+      const alfa = p ? (p.length > 3 ? +p[3] : 1) : 0, cristal = s.backdropFilter || s.webkitBackdropFilter || "none";
+      const si = ((alfa >= .9 || cristal !== "none") && entero(el)) || conPanel(el.parentElement);
+      visto.set(el, si);
+      return si;
+    };
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = w.nextNode())) {
+      if (!n.nodeValue.trim()) continue;
+      const p = n.parentElement;
+      if (!p || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName)) continue;
+      rango.selectNodeContents(n);
+      const caja = rango.getBoundingClientRect();
+      if (caja.width < 1 || caja.bottom < desde - 40 || caja.top > hasta + 40) continue;
+      if (conPanel(p)) continue;
+      const s = getComputedStyle(p);
+      if (s.visibility === "hidden") continue;
+      // el margen crece con la letra: junto a un titular grande, un disco tambien podria parecer su punto
+      const letra = parseFloat(s.fontSize) || 16, mx = Math.max(16, letra * .5), my = Math.max(10, letra * .25);
+      for (const r of rango.getClientRects()) if (r.width >= 1) lista.push([r.left - mx, r.top - my, r.right + mx, r.bottom + my]);
+    }
+    // las tarjetas de los planes (y lo que va pegado a ellas): por detras no se verian, asi que caen por los huecos
+    document.querySelectorAll("#planes .plan").forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.width && r.bottom >= desde - 40 && r.top <= hasta + 40) lista.push([r.left - 10, r.top - 26, r.right + 10, r.bottom + 10]);
+    });
+    leido++;
+    return lista;
+  }
+  // Una columna al azar y, en ella, un tramo de caida libre. Si en 14 intentos no hay sitio, ese copo no nace.
+  function hueco(textos, ancho, arriba, abajo, t, v) {
+    for (let k = 0; k < 14; k++) {
+      const x = azar(.01, .97) * ancho, a = x - v, b = x + t + v;
+      const tapan = textos.filter(o => o[0] < b && o[2] > a).sort((p, q) => p[1] - q[1]);
+      const libres = [];
+      let y = arriba, suma = 0;
+      for (const o of tapan) { if (o[1] - y >= TRAMO) libres.push([y, o[1]]); y = Math.max(y, o[3]); }
+      if (abajo - y >= TRAMO) libres.push([y, abajo]);
+      if (!libres.length) continue;
+      // de los tramos libres de esa columna, uno al azar; el mas largo lleva mas papeletas
+      libres.forEach(l => { suma += l[1] - l[0]; });
+      let r = Math.random() * suma, l = libres[0];
+      for (const c of libres) { l = c; r -= c[1] - c[0]; if (r <= 0) break; }
+      return { x, y0: l[0], y1: l[1] };
+    }
+    return null;
+  }
+  function copo(x, t, v, y0, y1, dur, ret) {
+    const c = document.createElement("span");
+    c.className = "nv-copo";
+    c.style.setProperty("--x", x.toFixed(1) + "px");
+    c.style.setProperty("--t", t.toFixed(1) + "px");
+    c.style.setProperty("--o", azar(.16, .3).toFixed(2));
+    c.style.setProperty("--y0", Math.round(y0) + "px");
+    c.style.setProperty("--y1", Math.round(y1) + "px");
+    c.style.setProperty("--dur", dur.toFixed(2) + "s");
+    c.style.setProperty("--ret", ret.toFixed(2) + "s");
+    c.style.setProperty("--v", v.toFixed(1) + "px");
+    c.style.setProperty("--mec", azar(2.2, 3.8).toFixed(2) + "s");
+    return c;
+  }
+  // el tamaño de un copo y cuanto se mece: discos de 6 a 9 px
+  const talla = () => ({ t: azar(6, 9), v: azar(5, 15) });
+  // ¿estan los planes a la vista? (ocupan al menos un tercio de la ventana)
+  function planesALaVista(alto) {
+    const p = document.getElementById("planes");
+    if (!p) return false;
+    const r = p.getBoundingClientRect();
+    return Math.min(r.bottom, alto) - Math.max(r.top, 0) >= alto / 3;
+  }
+
+  // una nevada: los copos nacen repartidos por la pantalla (lejos de los textos sueltos), caen un trecho
+  // y se apagan; al acabar el ultimo se recogen TODOS y no queda nada moviendose.
+  function nevada(escala) {
+    if (tFin || tAdios || estrecha.matches) return false;     // ya hay una cayendo, o aqui no caen copos
+    const k = escala || 1, alto = window.innerHeight, ancho = raiz.clientWidth;
+    const tope = planesALaVista(alto) ? TOPE_PLANES : TOPE;
+    const textos = textosSueltos(-.08 * alto, alto), plan = [];   // desde donde pueden nacer los copos
+    let total = 0;
+    for (let i = tope; i > 0; i--) {
+      const c = talla(), h = hueco(textos, ancho, -.08 * alto, alto, c.t, c.v);
+      if (!h) continue;
+      const quiere = azar(.34, .56) * alto, cae = Math.min(h.y1 - h.y0 - c.t, quiere);
+      const ret = azar(0, NEVADA.ret) * k, dur = azar(NEVADA.d0, NEVADA.d1) * k * Math.max(.6, cae / quiere), y0 = azar(h.y0, h.y1 - c.t - cae);
+      plan.push(copo(h.x, c.t, c.v, y0, y0 + cae, dur, ret));
+      total = Math.max(total, ret + dur);
+    }
+    if (plan.length < MINIMO) { programar(); return false; }    // no hay sitio libre de texto: esta vez no nieva
+    nuevaCapa(window.scrollY, alto);
+    plan.forEach(c => capa.appendChild(c));
+    ultima = Date.now();
+    tFin = setTimeout(() => { tFin = 0; quitarCapa(); if (enMarcha) programar(); }, total * 1000 + 120);
+    return true;
+  }
+  function programar() {
+    clearTimeout(tNevada);
+    tNevada = setTimeout(() => { tNevada = 0; nevada(); }, Math.round(azar(30000, 45000)));
+  }
+
+  // Si la pagina cambia de forma (otro ancho, la cinta que sale o se va), los textos ya no estan donde se leyeron:
+  // la nevada que este cayendo se apaga. Lo avisa el navegador; no hay nada mirando por cuadro.
+  const formaDeAhora = () => [raiz.clientWidth, document.body.offsetHeight];
+  function cambioDeForma() {
+    if (!enMarcha) return;
+    clearTimeout(tTamano);
+    tTamano = setTimeout(() => {
+      tTamano = 0;
+      const f = formaDeAhora(), cambia = f[0] !== firma[0] || f[1] !== firma[1];
+      firma = f;
+      if (!cambia || !tFin || !capa) return;
+      clearTimeout(tFin); tFin = 0;
+      capa.classList.add("nv-adios");
+      tAdios = setTimeout(() => { tAdios = 0; quitarCapa(); if (enMarcha) programar(); }, 520);
+    }, 300);
+  }
+
+  function parar() {
+    clearTimeout(tNevada); clearTimeout(tFin); clearTimeout(tAdios); clearTimeout(tTamano); tNevada = tFin = tAdios = tTamano = 0;
+    if (forma) { forma.disconnect(); forma = null; }
+    quitarCapa(); enMarcha = false;
+  }
+  function arrancar() {
+    if (enMarcha) return;
+    parar(); enMarcha = true;
+    firma = formaDeAhora();
+    if ("ResizeObserver" in window) { forma = new ResizeObserver(cambioDeForma); forma.observe(document.body); }
+    // si vuelves a la pestaña, no nieva otra vez antes de 30 s desde la ultima
+    const falta = ultima ? 30000 - (Date.now() - ultima) : 0;
+    tNevada = setTimeout(() => { tNevada = 0; nevada(); }, Math.max(PRIMERA, falta));
+  }
+
+  // el unico sitio donde se decide: ¿toca nieve ahora?
+  function revisar() {
+    const toca = raiz.classList.contains("oferta-viva") && !estrecha.matches && !menos.matches && !document.hidden;
+    if (toca) arrancar(); else parar();
+  }
+  document.addEventListener("oferta-cambia", revisar);
+  document.addEventListener("visibilitychange", revisar);
+  if (menos.addEventListener) menos.addEventListener("change", revisar);
+  if (estrecha.addEventListener) estrecha.addEventListener("change", () => { parar(); revisar(); });
+  window.addEventListener("resize", cambioDeForma);
+  revisar();
+
+  // solo fuera de allchat.es: para las pruebas en local
+  if (location.hostname !== "allchat.es" && location.hostname !== "www.allchat.es") {
+    window.__nieve = {
+      revisar, TOPE, TOPE_PLANES,
+      nevar(escala) { if (!enMarcha || tFin || tAdios) return false; clearTimeout(tNevada); tNevada = 0; return nevada(escala); },
+      estado() { return { enMarcha, capa: !!capa, copos: document.querySelectorAll(".nv-copo").length,
+                          cayendo: !!tFin || !!tAdios, esperando: !!tNevada, lecturas: leido }; }
+    };
+  }
+})();
 </script>
 </body>
 </html>
