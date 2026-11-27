@@ -652,6 +652,8 @@
   }
   footer a { color: var(--teal); text-decoration: none; }
   footer .legal { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  /* el mando del pie (27/11): el emoji de Windows se pintaba morado; icono teal */
+  footer .mando { width: 1.15em; height: 1.15em; color: var(--teal); vertical-align: -3px; }
   /* las cuentas de X (17/09): el logo de X en SVG, del color del texto que
      lo rodea; en la barra, solo el icono, y en el pie, las dos cuentas */
   .icono-x { width: 1em; height: 1em; display: inline-block; flex: none; fill: currentColor; }
@@ -1904,7 +1906,7 @@
         <p>If it's not here, email us at <a href="mailto:hola@allchat.es">hola@allchat.es</a>: a real person answers.</p>
       </div>
       <div class="faq-a anima tarde">
-        <details><summary>Does it work in the Discord app or only on the web?</summary><div class="resp">Both. AllChat doesn't live inside Discord: it works through the Windows keyboard, so you can use it in the Discord desktop app, in Discord in your browser and almost anywhere you type on your PC. There's no version for phones or Mac, though: AllChat is Windows only.</div></details>
+        <details><summary>Does it work in the Discord app or only on the web?</summary><div class="resp">Both. AllChat doesn't live inside Discord: it works through the Windows keyboard, so you can use it in the Discord desktop app, in Discord in your browser and almost anywhere you type on your PC. There's no version for phones or Mac, though: AllChat is Windows only. Step by step, in <a href="/en/guides/discord">the Discord guide</a>.</div></details>
         <details><summary>Does it help if I'm learning a language?</summary><div class="resp">It helps you practice while you chat; it doesn't give you lessons. Pick that language as “Your language” (Spanish, French, German, Portuguese, Italian or English) and the mode you want: Prediction, from the second letter, feeds you the word you're looking for and how it's spelled, or Correction shows you your sentence written correctly before you send it, free and without your text leaving your PC. It doesn't explain grammar or pronunciation.</div></details>
         <details><summary>Why does it ask for my email?</summary><div class="resp">To save your level, your progress and, if you have it, your Premium, so you don't lose them if you switch computers. There's no password: you get a link, confirm it and you're in, just once on each computer. We don't send you ads.</div></details>
         <details><summary>Which games won't it work in?</summary><div class="resp">The ones that run as administrator: Windows doesn't let a regular program see what you type in them. AllChat tells you when that happens and, if there's a Windows checkbox that fixes it, takes you to it. It also doesn't help in games without a text chat. We don't have a list of "compatible" games: we only say where we've tested it and it works.</div></details>
@@ -1925,7 +1927,8 @@
         <span class="legal">
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
-          <span>Made in Spain for gamers all over the world 🎮</span>
+          <a href="/en/guides/discord">Guide: translate in Discord</a>
+          <span>Made in Spain for gamers all over the world <svg class="mando" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a5 5 0 0 1 4.9 6l-.8 4a2.5 2.5 0 0 1-4.3 1.2L14.5 16h-5l-2.3 2.2A2.5 2.5 0 0 1 2.9 17l-.8-4A5 5 0 0 1 7 7z"/><path d="M7.5 10.5v3M6 12h3"/><circle cx="16" cy="11" r=".6" fill="currentColor"/><circle cx="17.5" cy="13" r=".6" fill="currentColor"/></svg></span>
         </span>
         <span class="nota-marcas">Microsoft and Microsoft Store are trademarks of the Microsoft group of companies.</span>
       </footer>

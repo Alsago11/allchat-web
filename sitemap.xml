@@ -30,4 +30,14 @@
     <lastmod>2026-11-27</lastmod>
     <changefreq>yearly</changefreq>
   </url>
+  <url>
+    <loc>https://allchat.es/guias/discord</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://allchat.es/en/guides/discord</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
 </urlset>
