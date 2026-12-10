@@ -1272,6 +1272,78 @@
   /* quien pide menos movimiento: no cae nada */
   @media (prefers-reduced-motion: reduce) { .nv-capa { display: none !important; } }
 </style>
+<style>
+  /* «GUÁRDALO PARA EL PC» (10/12, la mezcla D de propuestas_movil.html):
+     solo existe en el móvil, lo monta el script del final. Colores lisos. */
+  .hm-pc {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin: 14px auto 0; max-width: 520px;
+    font-size: .92rem; color: var(--atenuado); line-height: 1.4; text-align: left;
+  }
+  .hm-pc svg { width: 20px; height: 20px; flex: none; color: var(--teal); }
+  .hm-pc b { color: var(--texto); font-weight: 600; }
+  .hm-pc a { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+  .hm-fondo {
+    position: fixed; inset: 0; z-index: 200; background: rgba(5,7,11,.62);
+    opacity: 0; pointer-events: none; transition: opacity .25s ease;
+  }
+  .hm-fondo.abierta { opacity: 1; pointer-events: auto; }
+  .hm-hoja {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 201;
+    background: var(--panel); border: 1px solid var(--borde); border-bottom: none;
+    border-radius: 20px 20px 0 0; padding: 10px 22px 26px;
+    transform: translateY(105%);
+    transition: transform .32s cubic-bezier(.2,.8,.2,1), visibility 0s linear .32s;
+    max-height: 88vh; overflow-y: auto; color: var(--texto); line-height: 1.5;
+    visibility: hidden;
+  }
+  .hm-hoja.abierta { transform: translateY(0); visibility: visible; transition-delay: 0s; }
+  .hm-asa { width: 42px; height: 5px; border-radius: 9px; background: var(--borde); margin: 0 auto 14px; }
+  .hm-cerrar {
+    position: absolute; top: 12px; right: 14px; width: 34px; height: 34px;
+    border-radius: 50%; border: 1px solid var(--borde); background: var(--panel2);
+    color: var(--atenuado); font-size: 18px; line-height: 1; cursor: pointer;
+  }
+  .hm-icono {
+    width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;
+    background: rgba(75,225,195,.12); color: var(--teal); margin-bottom: 12px;
+  }
+  .hm-icono svg { width: 28px; height: 28px; }
+  .hm-hoja h3 { font-size: 1.3rem; margin-bottom: 6px; padding-right: 34px; }
+  .hm-hoja p { color: var(--atenuado); font-size: .98rem; margin-bottom: 16px; }
+  .hm-hoja p b { color: var(--texto); }
+  .hm-campo {
+    width: 100%; font: inherit; font-size: 1.05rem; color: var(--texto);
+    background: var(--fondo); border: 1px solid var(--borde); border-radius: 12px;
+    padding: 13px 14px; outline: none; margin-bottom: 10px;
+  }
+  .hm-campo:focus { border-color: var(--teal); }
+  .hm-campo.mal { border-color: var(--naranja); }
+  .hm-error { color: var(--naranja); font-size: .9rem; margin: -4px 0 10px; display: none; }
+  .hm-error.ver { display: block; }
+  .hm-boton {
+    display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
+    font: inherit; font-weight: 700; font-size: 1.05rem; cursor: pointer;
+    background: var(--teal); color: #0c1017; border: none; border-radius: 12px;
+    padding: 14px 18px; text-decoration: none; margin-bottom: 10px;
+  }
+  .hm-boton.sec { background: transparent; color: var(--teal); border: 1px solid rgba(75,225,195,.55); }
+  .hm-boton svg { width: 20px; height: 20px; flex: none; }
+  .hm-boton[disabled] { opacity: .7; cursor: default; }
+  .hm-letra { font-size: .82rem; color: var(--atenuado); margin-top: 4px; line-height: 1.45; }
+  .hm-letra svg { width: 14px; height: 14px; vertical-align: -2px; margin-right: 4px; color: var(--teal); }
+  .hm-redes { display: flex; gap: 8px; margin-top: 6px; }
+  .hm-redes a {
+    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px;
+    padding: 11px 6px; border-radius: 12px; border: 1px solid var(--borde);
+    background: var(--panel2); color: var(--texto); text-decoration: none; font-size: .85rem;
+  }
+  .hm-redes svg { width: 22px; height: 22px; }
+  .hm-sub { font-size: .8rem; color: var(--atenuado); letter-spacing: .08em; text-transform: uppercase; margin: 18px 0 8px; }
+  .hm-listo { text-align: center; padding-top: 8px; }
+  .hm-listo .hm-icono { margin: 0 auto 12px; }
+  @media (prefers-reduced-motion: reduce) { .hm-hoja, .hm-fondo { transition: none; } }
+</style>
 </head>
 <body>
 
@@ -2743,6 +2815,218 @@
                           cayendo: !!tFin || !!tAdios, esperando: !!tNevada, lecturas: leido }; }
     };
   }
+})();
+</script>
+<script>
+/* ================================================================
+   «GUÁRDALO PARA EL PC» (10/12, la mezcla D votada en
+   propuestas_movil.html: "me quedo con la A pero con varias mezclas").
+   SOLO EN EL MÓVIL (Android, iPhone, iPad): AllChat es de Windows y la
+   Store no sirve en un teléfono. Los «Descargar» abren una hoja con:
+     * el correo: lo manda api.allchat.es/web/enlace-pc y NO lo guarda;
+     * copiar la dirección de la web (nunca /descargar: baja el .exe);
+     * un recordatorio en el calendario a las 21:00.
+   En el PC (y en Mac) la página no cambia nada. Los textos de los dos
+   idiomas van aquí: la inglesa sale de esta página por la receta.
+   ================================================================ */
+(function () {
+  const ua = navigator.userAgent || "";
+  const ipadComoMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+  const iOS = /iPhone|iPad|iPod/.test(ua) || ipadComoMac;
+  if (!iOS && !/Android/i.test(ua)) return;
+  const EN = document.documentElement.lang === "en";
+  const WEB = EN ? "https://allchat.es/en" : "https://allchat.es/";
+  const T = EN ? {
+    boton: "Save it for my PC",
+    pista: '<b>On your phone?</b> AllChat is for your Windows PC. <a href="#" data-hm>Save the link</a> and open it there.',
+    p: "AllChat is for Windows PCs, where you game and chat. Type your email and we'll send you the link to install it when you're at your computer.",
+    campo: "you@email.com", enviar: "Send it to me", enviando: "Sending...",
+    malo: "That email doesn't look right. Check it again.",
+    muchos: "We've already sent a few. Check your email (spam too) or use the buttons below.",
+    red: "We couldn't send it. Try again in a moment.",
+    letra: "We only use it to send you this link, once. We won't add you to any list.",
+    sinCorreo: "Without giving your email",
+    copiar: "Copy the link", copiado: "Copied: allchat.es/en", copiaTu: "Copy it yourself: allchat.es/en",
+    recordar: "Remind me tonight", recordado: "Done: save it and your calendar reminds you at 9 pm",
+    recordadoManana: "Done: save it and your calendar reminds you tomorrow at 9 pm",
+    evento: "Install AllChat on your PC", detalle: "Open allchat.es/en on your PC and press Download for free.",
+    listoH: "Done. Check your email",
+    listoP: "It reaches <b data-c></b> in a minute. If you don't see it, check spam. Open it on your PC and tap the link: AllChat installs from the Microsoft Store.",
+    sub: "Meanwhile, see it in action", cerrar: "Close",
+    sello: "On your PC, AllChat installs from the Microsoft Store, so it goes through all of its checks, including a virus and malware scan.",
+  } : {
+    boton: "Guárdalo para el PC",
+    pista: '<b>¿Estás en el móvil?</b> AllChat es para tu PC con Windows. <a href="#" data-hm>Guárdate el enlace</a> y ábrelo allí.',
+    p: "AllChat es para PC con Windows, donde juegas y chateas. Escribe tu correo y te mandamos el enlace para instalarla cuando estés delante del ordenador.",
+    campo: "tu@correo.com", enviar: "Mandármelo", enviando: "Mandando...",
+    malo: "Ese correo no parece bien escrito. Míralo otra vez.",
+    muchos: "Ya te hemos mandado varios. Mira tu correo (también en spam) o usa los botones de abajo.",
+    red: "No hemos podido mandarlo. Prueba otra vez en un momento.",
+    letra: "Solo lo usamos para mandarte este enlace, una vez. No te apuntamos a ninguna lista.",
+    sinCorreo: "Sin dar tu correo",
+    copiar: "Copiar el enlace", copiado: "Copiado: allchat.es", copiaTu: "Cópialo tú: allchat.es",
+    recordar: "Recuérdamelo esta noche", recordado: "Listo: guárdalo y tu calendario te avisa a las 21:00",
+    recordadoManana: "Listo: guárdalo y tu calendario te avisa mañana a las 21:00",
+    evento: "Instalar AllChat en el PC", detalle: "Abre allchat.es en tu PC y pulsa Descargar gratis.",
+    listoH: "Hecho. Mira tu correo",
+    listoP: "Te llega en un minuto a <b data-c></b>. Si no lo ves, mira en spam. Ábrelo en el PC y pulsa el enlace: AllChat se instala desde Microsoft Store.",
+    sub: "Mientras tanto, míralo en acción", cerrar: "Cerrar",
+    sello: "En tu PC, AllChat se instala desde Microsoft Store: pasa todos sus controles, con análisis de virus y malware.",
+  };
+  const IC = {
+    pc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
+    correo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>',
+    ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    copiar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg>',
+    reloj: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 3h6"/></svg>',
+    candado: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>',
+    tiktok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 11-3.5-3.5"/><path d="M14 3c.5 2.6 2.4 4.4 5 4.6"/></svg>',
+    youtube: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.3v5.4l4.6-2.7z" fill="currentColor"/></svg>',
+  };
+  // Las redes, las de la propia página (cada idioma, su cuenta).
+  const redes = [["instagram", "Instagram"], ["tiktok", "TikTok"], ["youtube", "YouTube"]].map(([r, nombre]) => {
+    const a = document.querySelector('a[data-red="' + r + '"]');
+    return a ? '<a href="' + a.href + '" target="_blank" rel="noopener">' + IC[r] + nombre + "</a>" : "";
+  }).join("");
+
+  const fondo = document.createElement("div");
+  fondo.className = "hm-fondo";
+  const hoja = document.createElement("div");
+  hoja.className = "hm-hoja";
+  hoja.setAttribute("role", "dialog");
+  hoja.setAttribute("aria-modal", "true");
+  hoja.setAttribute("aria-label", T.boton);
+  function montar() {
+    hoja.innerHTML =
+      '<div class="hm-asa"></div><button type="button" class="hm-cerrar" data-cerrar aria-label="' + T.cerrar + '">×</button>' +
+      '<div data-paso="1"><div class="hm-icono">' + IC.pc + "</div><p>" + T.p + "</p>" +
+      '<input class="hm-campo" type="email" inputmode="email" autocomplete="email" aria-label="' + T.campo + '" placeholder="' + T.campo + '">' +
+      '<div class="hm-error" role="alert"></div>' +
+      '<button type="button" class="hm-boton" data-enviar>' + IC.correo + "<span>" + T.enviar + "</span></button>" +
+      '<div class="hm-letra">' + IC.candado + T.letra + "</div>" +
+      '<div class="hm-sub">' + T.sinCorreo + "</div>" +
+      '<button type="button" class="hm-boton sec" data-copiar>' + IC.copiar + "<span>" + T.copiar + "</span></button>" +
+      '<button type="button" class="hm-boton sec" data-recordar>' + IC.reloj + "<span>" + T.recordar + "</span></button></div>" +
+      '<div data-paso="2" class="hm-listo" hidden><div class="hm-icono">' + IC.ok + "</div><h3>" + T.listoH +
+      "</h3><p>" + T.listoP + '</p><div class="hm-sub">' + T.sub + '</div><div class="hm-redes">' + redes + "</div></div>";
+  }
+  montar();
+  document.body.append(fondo, hoja);
+  function abrir() { fondo.classList.add("abierta"); hoja.classList.add("abierta"); }
+  function cerrar() { fondo.classList.remove("abierta"); hoja.classList.remove("abierta"); }
+
+  // Antes que nadie (captura): el clic no llega al contador de «Descargar»,
+  // que contaría una descarga que en un móvil no existe.
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("a[data-instalar]");
+    if (!a) return;
+    e.preventDefault();
+    e.stopPropagation();
+    abrir();
+  }, true);
+  const portada = document.querySelector(".botones-heroe .cta.secundaria");
+  if (portada) portada.textContent = T.boton;
+  const sello = document.querySelector(".sello-frase");
+  if (sello) sello.textContent = T.sello;
+  const botones = document.querySelector(".botones-heroe");
+  if (botones) {
+    const pista = document.createElement("p");
+    pista.className = "hm-pc";
+    pista.innerHTML = IC.pc + "<span>" + T.pista + "</span>";
+    botones.after(pista);
+    pista.querySelector("[data-hm]").addEventListener("click", e => { e.preventDefault(); abrir(); });
+  }
+  fondo.addEventListener("click", cerrar);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); });
+
+  function aviso(texto) {
+    const error = hoja.querySelector(".hm-error");
+    error.textContent = texto;
+    error.classList.toggle("ver", !!texto);
+  }
+  function aLas21() {
+    const d = new Date(), manana = d.getHours() * 60 + d.getMinutes() > 20 * 60 + 45;
+    d.setDate(d.getDate() + (manana ? 1 : 0));
+    d.setHours(21, 0, 0, 0);
+    return [d, manana];
+  }
+  const utc = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+
+  hoja.addEventListener("click", async e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.hasAttribute("data-cerrar")) cerrar();
+    if (b.hasAttribute("data-enviar")) {
+      const campo = hoja.querySelector(".hm-campo");
+      const c = campo.value.trim();
+      const bien = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(c);
+      campo.classList.toggle("mal", !bien);
+      aviso(bien ? "" : T.malo);
+      if (!bien) return;
+      b.disabled = true;
+      b.querySelector("span").textContent = T.enviando;
+      let codigo = 0;
+      try {
+        const r = await fetch("https://api.allchat.es/web/enlace-pc", {
+          method: "POST", mode: "cors", credentials: "omit",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ correo: c, idioma: EN ? "en" : "es" }) });
+        codigo = r.status;
+      } catch (err) { codigo = 0; }
+      b.disabled = false;
+      b.querySelector("span").textContent = T.enviar;
+      if (codigo === 200) {
+        hoja.querySelector('[data-paso="1"]').hidden = true;
+        const listo = hoja.querySelector('[data-paso="2"]');
+        listo.querySelector("[data-c]").textContent = c;
+        listo.hidden = false;
+      } else {
+        aviso(codigo === 429 ? T.muchos : codigo === 400 ? T.malo : T.red);
+      }
+    }
+    if (b.hasAttribute("data-copiar")) {
+      const span = b.querySelector("span");
+      let copiado = false;
+      try { await navigator.clipboard.writeText(WEB); copiado = true; } catch (err) {}
+      if (!copiado) {
+        // Segundo intento, el de siempre (algunos navegadores niegan el nuevo).
+        const zona = document.createElement("textarea");
+        zona.value = WEB;
+        zona.setAttribute("readonly", "");
+        zona.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+        document.body.appendChild(zona);
+        zona.select();
+        try { copiado = document.execCommand("copy"); } catch (err) {}
+        zona.remove();
+      }
+      span.textContent = copiado ? T.copiado : T.copiaTu;
+    }
+    if (b.hasAttribute("data-recordar")) {
+      const [cuando, manana] = aLas21();
+      const fin = new Date(cuando.getTime() + 15 * 60000);
+      if (iOS) {
+        // iPhone: un .ics, que Safari ofrece añadir al Calendario.
+        const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//AllChat//allchat.es//", "BEGIN:VEVENT",
+          "UID:" + Date.now() + "@allchat.es", "DTSTAMP:" + utc(new Date()), "DTSTART:" + utc(cuando),
+          "DTEND:" + utc(fin), "SUMMARY:" + T.evento, "DESCRIPTION:" + T.detalle, "URL:" + WEB,
+          "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", "DESCRIPTION:" + T.evento, "END:VALARM",
+          "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+        a.download = "allchat.ics";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      } else {
+        // Android: Google Calendar con el evento ya escrito.
+        window.open("https://calendar.google.com/calendar/render?action=TEMPLATE" +
+          "&text=" + encodeURIComponent(T.evento) + "&details=" + encodeURIComponent(T.detalle + " " + WEB) +
+          "&dates=" + utc(cuando) + "/" + utc(fin), "_blank", "noopener");
+      }
+      b.querySelector("span").textContent = manana ? T.recordadoManana : T.recordado;
+    }
+  });
 })();
 </script>
 </body>
