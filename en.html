@@ -2070,6 +2070,20 @@
     }
   })();
 
+  /* «Descargar gratis» de la portada (su idea del 14/12): además de bajar el
+     instalador (o abrir la ficha de la tienda), la página baja sola hasta los
+     planes, como hace «Ver cómo funciona», para que vea lo que trae Premium.
+     En el móvil no llega aquí: la hoja de «Guárdalo para el PC» se queda el
+     clic antes (captura). Sin JavaScript, el botón hace lo de siempre. */
+  (function () {
+    const boton = document.querySelector(".botones-heroe a[data-instalar]");
+    const planes = document.getElementById("planes");
+    if (!boton || !planes) return;
+    boton.addEventListener("click", () => {
+      setTimeout(() => planes.scrollIntoView({ block: "start" }), 300);
+    });
+  })();
+
   (function () {
     // solo cuenta la web de verdad: abierta en local (o copiada en otro
     // dominio) mandaba visitas falsas al panel, sin país (17/09)
