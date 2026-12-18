@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Politique de confidentialité d'AllChat</title>
+<meta name="description" content="Quelles données AllChat recueille, ce qui reste sur ton PC, ce qui en sort et vers qui. Expliqué simplement, sans petits caractères.">
+<link rel="canonical" href="https://allchat.es/confidentialite">
+<link rel="alternate" hreflang="es" href="https://allchat.es/privacidad">
+<link rel="alternate" hreflang="en" href="https://allchat.es/privacy">
+<link rel="alternate" hreflang="fr" href="https://allchat.es/confidentialite">
+<link rel="alternate" hreflang="x-default" href="https://allchat.es/privacy">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AllChat">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://allchat.es/confidentialite">
+<meta property="og:title" content="Politique de confidentialité d'AllChat">
+<meta property="og:description" content="Ce qui reste sur ton PC, ce qui en sort et vers qui. Sans petits caractères.">
+<meta property="og:image" content="https://allchat.es/og-imagen-en-v3.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<style>
+  /* ESTILO SOBRIO, el mismo que terminos.html (elegido por Álvaro el
+     29/07 sobre tres propuestas: propuestas_terminos.html, opción B).
+     Las dos páginas legales van a juego a propósito: que se lean como
+     documentos, no como una página de producto, pero SIN apelmazarlas.
+     Apelmazar tiene coste real: la ley exige condiciones claras y
+     legibles, y lo que no lo es se puede declarar nulo. */
+  :root {
+    --fondo: #0c0f16;
+    --panel: #0f131b;
+    --texto: #d7dee8;
+    --titulo: #eef2f7;
+    --subtitulo: #b9c4d1;
+    --atenuado: #7d8794;
+    --enlace: #8fd9c9;
+    --borde: #232c3b;
+    --barra: #3d4757;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: .94rem; line-height: 1.62;
+  }
+  .envoltorio { max-width: 760px; margin: 0 auto; padding: 0 22px 80px; }
+
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 0 34px; gap: 16px; flex-wrap: wrap;
+  }
+  .marca { display: flex; align-items: center; gap: 10px;
+           text-decoration: none; color: var(--titulo); }
+  .marca svg { width: 30px; height: 30px; }
+  .marca span { font-weight: 600; font-size: 1.05rem; letter-spacing: .3px; }
+  .volver { color: var(--atenuado); text-decoration: none; font-size: .88rem; }
+  .volver:hover { color: var(--enlace); }
+
+  h1 {
+    font-size: 1.5rem; font-weight: 600; letter-spacing: .2px;
+    color: var(--titulo); line-height: 1.3;
+    border-bottom: 1px solid var(--borde); padding-bottom: 14px;
+  }
+  .fecha { color: var(--atenuado); font-size: .84rem;
+           margin: 10px 0 26px; }
+
+  h2 { font-size: 1.02rem; font-weight: 600; margin: 30px 0 8px;
+       color: var(--titulo); letter-spacing: .2px; }
+  h3 { font-size: .95rem; font-weight: 600; margin: 20px 0 5px;
+       color: var(--subtitulo); }
+  p { margin-bottom: 12px; }
+  a { color: var(--enlace); }
+  strong { color: var(--titulo); font-weight: 600; }
+
+  .resumen {
+    background: var(--panel); border: 1px solid var(--borde);
+    border-radius: 4px; padding: 16px 18px; margin-bottom: 8px;
+  }
+  .resumen h2 { margin-top: 0; }
+  .resumen ul { margin: 0; padding-left: 20px; }
+  .resumen li { margin-bottom: 6px; }
+
+  .tabla { width: 100%; border-collapse: collapse; margin: 16px 0 20px;
+           font-size: .88rem; }
+  .tabla th, .tabla td {
+    border: 1px solid var(--borde); padding: 8px 11px;
+    text-align: left; vertical-align: top;
+  }
+  .tabla th { background: var(--panel); font-weight: 600;
+              color: var(--titulo); }
+  .envuelve-tabla { overflow-x: auto; }
+
+  /* Los avisos siguen separados del cuerpo, con barra gris: sin
+     colorines, como en los términos. */
+  .aviso, .bien {
+    border-left: 2px solid var(--barra); background: none;
+    padding: 2px 0 2px 16px; margin: 16px 0;
+  }
+
+  ul { padding-left: 20px; margin-bottom: 12px; }
+  li { margin-bottom: 5px; }
+
+  footer {
+    border-top: 1px solid var(--borde); margin-top: 46px; padding-top: 20px;
+    color: var(--atenuado); font-size: .85rem;
+  }
+  footer a { color: var(--atenuado); }
+  footer a:hover { color: var(--enlace); }
+</style>
+</head>
+<body>
+<div class="envoltorio">
+
+  <header>
+    <a class="marca" href="/en">
+      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="6" y="10" width="52" height="38" rx="12"
+              fill="none" stroke="url(#g)" stroke-width="3.2"/>
+        <path d="M22 48 L20 58 L32 48 Z" fill="url(#g)"/>
+        <text x="32" y="35" text-anchor="middle" font-size="15"
+              font-family="Segoe UI, sans-serif" font-weight="700"
+              fill="url(#g)">ALL</text>
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#4be1c3"/>
+            <stop offset="1" stop-color="#a78bfa"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span>AllChat</span>
+    </a>
+    <a class="volver" href="/en">Retour à la page d'accueil</a>
+  </header>
+
+  <h1>Politique de confidentialité d'AllChat</h1>
+  <!-- LA PRIVACIDAD EN FRANCÉS (17/12/2026). Es la traducción entera de
+       privacidad.html y privacy.html, ya con el permiso para los correos de
+       ofertas y novedades. Si cambias la española, se cambian las tres: lo
+       vigila tests/probar_web_permiso.py (mismos apartados, filas y puntos).
+       Los términos siguen en inglés, por eso el pie lleva a /terms. -->
+  <p class="fecha">Dernière mise à jour&nbsp;: 18 décembre 2026<br>
+  Ceci est une traduction en français, pour te faciliter la lecture. Si elle
+  diffère de la version espagnole, c'est la version espagnole qui prévaut.
+  <a href="/privacidad" hreflang="es">La lire en espagnol</a> ou
+  <a href="/privacy" hreflang="en">en anglais</a></p>
+
+  <div class="resumen">
+    <h2>L'essentiel, en six lignes</h2>
+    <ul>
+      <li>Ce qu'AllChat <strong>apprend de toi</strong>, ton dictionnaire et tes
+          réglages sont dans des fichiers sur ton PC et n'en sortent jamais.</li>
+      <li>La <strong>correction</strong> est faite par un moteur installé sur
+          ton ordinateur. Si ce moteur ne démarre pas, AllChat préfère ne pas
+          corriger plutôt que de laisser sortir ton texte&nbsp;: il ne sort que si
+          tu actives la correction par internet dans les Réglages, et elle est
+          désactivée par défaut.</li>
+      <li>La <strong>traduction</strong>, elle, passe par internet&nbsp;: le texte
+          que tu traduis va à notre serveur, qui l'envoie à Google Cloud
+          Translation pour le traduire. Le serveur ne le garde pas&nbsp;: il note
+          seulement combien de traductions tu fais, jamais lesquelles.</li>
+      <li>De ton compte, nous gardons <strong>ton e&#8209;mail</strong> et ta
+          progression. Nous ne gardons jamais tes phrases, seulement leur
+          nombre.</li>
+      <li>Si tu paies Premium, <strong>c'est Stripe qui gère le
+          paiement</strong>&nbsp;: seul Stripe voit ta carte. Nous savons quel
+          e&#8209;mail a payé, quelle formule et jusqu'à quand, et rien de plus.</li>
+      <li>Nous ne vendons tes données à personne, il n'y a pas de publicité
+          dans AllChat et il n'y a pas de profilage. Nous ne t'envoyons des
+          e&#8209;mails sur les offres et les nouveautés d'AllChat que si tu le
+          demandes, et tu te désinscris quand tu veux.</li>
+    </ul>
+  </div>
+
+  <h2>Qui est le responsable du traitement</h2>
+  <p>Le responsable du traitement de tes données est
+  <strong>Álvaro Sánchez Gómez</strong>, personne physique domiciliée en
+  Espagne, créateur et propriétaire d'AllChat.</p>
+  <p>Pour tout ce qui concerne tes données, écris à
+  <a href="mailto:hola@allchat.es">hola@allchat.es</a>. C'est nous qui te
+  répondons, pas un formulaire.</p>
+
+  <h2>Ce qui ne sort JAMAIS de ton ordinateur</h2>
+  <p>C'est la promesse centrale d'AllChat, et elle est écrite dans le code, pas
+  seulement ici&nbsp;:</p>
+  <ul>
+    <li><strong>Ce qu'AllChat apprend de ta façon d'écrire.</strong> C'est dans
+        un fichier sur ton PC. Tu peux voir combien de paires de mots il a
+        apprises et tout effacer depuis les Réglages, quand tu veux.</li>
+    <li><strong>Ton dictionnaire personnel</strong> et les mots que tu lui
+        apprends.</li>
+    <li><strong>Tes réglages</strong>&nbsp;: couleurs, raccourcis, modes, langue et
+        le personnage que tu choisis pour t'accompagner.</li>
+    <li><strong>Le journal de l'application</strong> (registro.log). Il reste
+        sur ton PC. Il n'en sort que si c'est <em>toi</em> qui décides de le
+        joindre pour signaler un bug, et depuis la version 0.49 ce fichier
+        n'enregistre plus ce que tu écris&nbsp;: il note combien de mots il y avait,
+        pas lesquels, et ton e&#8209;mail y est masqué.</li>
+  </ul>
+
+  <h2>Ce qui sort de ton ordinateur, où ça va et pourquoi</h2>
+
+  <div class="envuelve-tabla">
+  <table class="tabla">
+    <thead>
+      <tr><th>Quoi</th><th>Vers où</th><th>Pour quoi faire</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Ton adresse e&#8209;mail</td>
+        <td>Notre serveur (api.allchat.es) et Resend, qui est le service qui
+            envoie le message</td>
+        <td>Créer ton compte et t'envoyer le lien pour le vérifier</td>
+      </tr>
+      <tr>
+        <td>Si, depuis ton téléphone, tu nous demandes le lien pour installer
+            AllChat sur ton PC&nbsp;: ton adresse e&#8209;mail</td>
+        <td>Notre serveur (api.allchat.es) et Resend, qui est le service qui
+            envoie le message</td>
+        <td>T'envoyer ce lien, une seule fois. Nous ne la gardons pas&nbsp;: elle ne
+            reste pas dans notre base de données et nous ne t'inscrivons sur
+            aucune liste</td>
+      </tr>
+      <tr>
+        <td>Si tu demandes les e&#8209;mails sur les offres et les nouveautés&nbsp;: ton
+            adresse e&#8209;mail</td>
+        <td>Notre serveur (api.allchat.es) et Resend, qui est le service qui
+            envoie le message</td>
+        <td>T'écrire quand il y a une offre ou du nouveau dans AllChat</td>
+      </tr>
+      <tr>
+        <td>Si tu prends Premium&nbsp;: ton e&#8209;mail, ton pays et les données de ta
+            carte</td>
+        <td>La page de paiement de Stripe. Ta carte reste chez Stripe&nbsp;: notre
+            serveur ne reçoit en retour que l'e&#8209;mail avec lequel tu as payé, la
+            formule et jusqu'à quand elle dure</td>
+        <td>Encaisser l'abonnement et activer Premium sur ton compte</td>
+      </tr>
+      <tr>
+        <td>Si tu connectes ton Discord (c'est facultatif)&nbsp;: ton identifiant
+            d'utilisateur Discord et ton nom d'utilisateur</td>
+        <td>De Discord à notre serveur, quand tu cliques sur «&nbsp;Autoriser&nbsp;» sur
+            la page de Discord. Nous demandons seulement à savoir qui tu es&nbsp;: ni
+            ton e&#8209;mail Discord, ni tes messages, ni tes serveurs</td>
+        <td>Te donner le rôle Membre ou Premium sur le serveur Discord
+            d'AllChat sans que tu aies à le demander, et le tenir à jour quand
+            ton Premium change</td>
+      </tr>
+      <tr>
+        <td>Le nom que tu as donné à ton PC</td>
+        <td>Notre serveur</td>
+        <td>Distinguer tes ordinateurs au sein de ton compte, pour que le
+            portable et le fixe puissent cohabiter</td>
+      </tr>
+      <tr>
+        <td>Ton adresse IP</td>
+        <td>Notre serveur</td>
+        <td>Éviter que quelqu'un demande des milliers de liens à la suite. Elle
+            est effacée au bout d'une heure</td>
+      </tr>
+      <tr>
+        <td>Une seule fois, la première fois que tu ouvres AllChat sur un
+            PC&nbsp;: qu'il a été ouvert, et s'il s'agit de la copie du Microsoft
+            Store ou de celle de notre site</td>
+        <td>Notre serveur</td>
+        <td>Savoir combien de personnes installent AllChat sans jamais y
+            entrer, pour améliorer cette première étape. Ni ton e&#8209;mail, ni
+            le nom de ton PC, ni rien qui dise qui tu es ne voyage. Rien n'est
+            renvoyé lors d'une mise à jour</td>
+      </tr>
+      <tr>
+        <td>Combien de phrases AllChat t'a corrigées et traduites</td>
+        <td>Notre serveur, par lots, à quelques minutes d'intervalle</td>
+        <td>Calculer ton niveau et ton expérience. Ce sont des nombres qui
+            voyagent, jamais des phrases</td>
+      </tr>
+      <tr>
+        <td>Le texte que tu traduis</td>
+        <td>Notre serveur, et de là Google Cloud Translation</td>
+        <td>Le traduire. Sans ça, pas de traduction. Le serveur ne garde pas le
+            texte&nbsp;: il compte seulement combien de traductions tu fais par jour,
+            et c'est ce qui sert à appliquer la limite de la formule
+            gratuite</td>
+      </tr>
+      <tr>
+        <td>Le texte que tu corriges, <em>seulement si tu actives la correction
+            par internet</em> (elle est désactivée par défaut)</td>
+        <td>L'API publique de LanguageTool</td>
+        <td>Pouvoir te corriger quand le moteur de ton PC ne démarre pas. Si tu
+            ne l'actives pas, rien ne sort</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="aviso">
+    <p><strong>À propos de la correction et du moteur local.</strong> AllChat
+    installe sur ton ordinateur un moteur de correction qui fonctionne sans
+    internet, et c'est toujours celui-là qui est utilisé. Si ce moteur n'arrive
+    pas à démarrer sur ton appareil, AllChat ne corrige pas et te le dit&nbsp;: ton
+    texte ne sort pas de ton ordinateur. Dans les Réglages, dans Modes, il y a un
+    interrupteur pour autoriser la correction par internet dans ce cas. <strong>Il
+    est désactivé par défaut</strong> et il n'y a que toi qui peux
+    l'activer. Si tu l'actives, le texte que tu corriges ira à l'API publique de LanguageTool
+    tant que le moteur de ton PC ne démarre pas.</p>
+  </div>
+
+  <div class="bien">
+    <p>Ce que nous ne faisons <strong>jamais</strong> avec ton texte&nbsp;: le garder
+    sur notre serveur, l'utiliser pour entraîner quoi que ce soit, le vendre ou
+    le céder à qui que ce soit pour de la publicité. Notre serveur ne garde
+    jamais une phrase de toi&nbsp;: celle que tu demandes à traduire y passe en
+    allant vers Google et n'y reste pas.</p>
+  </div>
+
+  <h2>Ce que nous gardons sur notre serveur et combien de temps</h2>
+  <div class="envuelve-tabla">
+  <table class="tabla">
+    <thead>
+      <tr><th>Donnée</th><th>Combien de temps</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Ton e&#8209;mail, ta date d'inscription, ton niveau, ton expérience, ta
+            série, combien de jours tu as écrit, si tu as déjà vu l'invitation à
+            la communauté, les traductions offertes qu'il te reste, et si tu as
+            le premium et jusqu'à quand</td>
+        <td>Tant que tu as un compte. Si tu nous demandes de l'effacer, c'est
+            effacé</td>
+      </tr>
+      <tr>
+        <td>Ce que tu réponds au sujet des e&#8209;mails sur les offres et les
+            nouveautés (oui, non, ou que tu as vu la case à la création du
+            compte sans la cocher). À chaque fois, nous gardons le jour et
+            l'heure, l'endroit (à la création du compte, dans la question posée
+            dans AllChat, dans les Réglages ou à la désinscription), la langue
+            et la version d'AllChat, et le texte que tu as vu. Si nous te
+            montrons la question dans AllChat et que tu n'y réponds pas, nous
+            gardons seulement le dernier jour où tu l'as vue et combien de fois.
+            Nous gardons aussi lesquels de ces e&#8209;mails nous t'avons
+            envoyés, quel jour et dans quelle langue, pour ne pas te les envoyer
+            deux fois, et la clé de ton lien de désinscription</td>
+        <td>Tant que tu as un compte. Si tu nous demandes de l'effacer, c'est
+            effacé</td>
+      </tr>
+      <tr>
+        <td>La version d'AllChat que tu utilises (ton application la donne à
+            chaque fois qu'elle parle à notre serveur) et le premier et le
+            dernier jour où nous l'avons vue avec chaque version. Ça sert à
+            savoir combien de personnes ont fait la mise à jour</td>
+        <td>Tant que tu as un compte. Si tu nous demandes de l'effacer, c'est
+            effacé</td>
+      </tr>
+      <tr>
+        <td>Une empreinte (hash) de ta session et le nom de ton appareil</td>
+        <td>Tant que la session reste active. Nous gardons l'empreinte, pas la
+            session&nbsp;: avec ce qu'il y a dans la base de données, personne ne
+            peut entrer dans ton compte</td>
+      </tr>
+      <tr>
+        <td>Des visites de ce site, seulement des totaux par jour&nbsp;: combien de
+            visites, vers quelle version (l'espagnole ou l'anglaise), de quel
+            pays (c'est Cloudflare qui nous le dit), de quelle page elles
+            viennent ou l'étiquette que portait le lien (utm_source et
+            utm_campaign), combien de clics sur Télécharger et sur Discord, avec
+            leur pays, combien sur les icônes de nos réseaux (TikTok, YouTube,
+            Instagram et X), seulement laquelle et dans quelle partie de la
+            page, et combien sur les raccourcis des vidéos (allchat.es/tt, /yt
+            et /ig, et les anglais /en/tt, /en/yt et /en/ig). Sans cookies, sans
+            ton IP et sans rien qui dise qui tu es&nbsp;: nous ne savons pas si deux
+            visites viennent de la même personne</td>
+        <td>Ils sont conservés&nbsp;: ce sont des totaux qui ne disent rien de
+            personne</td>
+      </tr>
+      <tr>
+        <td>Combien de fois AllChat est ouvert pour la première fois chaque
+            jour, en séparant la copie du Store et celle du site. Sans pays,
+            sans version, sans ton adresse IP et sans rien qui dise qui tu
+            es</td>
+        <td>Ils sont conservés&nbsp;: ce sont des totaux qui ne disent rien de
+            personne</td>
+      </tr>
+      <tr>
+        <td>Les tentatives de connexion, avec ton IP</td>
+        <td>Effacées au bout d'une heure</td>
+      </tr>
+      <tr>
+        <td>Les lots d'expérience</td>
+        <td>Effacés au bout de 7&nbsp;jours</td>
+      </tr>
+      <tr>
+        <td>Si tu as payé Premium&nbsp;: l'e&#8209;mail avec lequel tu as payé, la formule,
+            jusqu'à quand, si elle se renouvelle, les identifiants que Stripe
+            donne à ton abonnement et à ta fiche client (ce n'est pas ta carte
+            et ils ne permettent pas de te débiter), la clé d'activation et, si
+            tu as résilié, le motif que tu as choisi à ce moment-là</td>
+        <td>Tant que l'abonnement existe, pour reconnaître ton Premium et gérer
+            les remboursements. Si tu demandes d'effacer ton compte, c'est
+            effacé aussi. La facture, c'est Stripe qui la conserve, le temps
+            exigé par la loi</td>
+      </tr>
+      <tr>
+        <td>Les notifications que Stripe envoie à notre serveur sur ton
+            abonnement (souscription, renouvellement, résiliation), avec leur
+            identifiant</td>
+        <td>Effacées au bout de 30&nbsp;jours. Elles servent seulement à ne pas
+            appliquer deux fois la même notification</td>
+      </tr>
+      <tr>
+        <td>Si tu connectes ton Discord&nbsp;: ton identifiant d'utilisateur Discord,
+            ton nom d'utilisateur et depuis quand. L'autorisation que nous donne
+            Discord est utilisée une seule fois, pour savoir qui tu es, et n'est
+            pas gardée</td>
+        <td>Jusqu'à ce que tu le déconnectes depuis les Réglages, dans Premium
+            (c'est effacé aussitôt), ou jusqu'à ce que ton compte soit
+            effacé</td>
+      </tr>
+      <tr>
+        <td>Si ton Discord a reçu les traductions offertes&nbsp;: une empreinte (hash)
+            de son identifiant, pas l'identifiant, et sans rien d'autre à côté.
+            Elle sert seulement à savoir que ce Discord a déjà reçu le
+            cadeau</td>
+        <td>Elle est conservée même si tu déconnectes ton Discord, pour que le
+            cadeau soit donné une seule fois par Discord</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Nous ne gardons pas de mots de passe parce qu'AllChat n'en utilise pas&nbsp;: on
+  se connecte avec un lien que nous t'envoyons par e&#8209;mail.</p>
+
+  <h2>Avec qui les données sont partagées</h2>
+  <p>Seulement avec ce qui est indispensable pour que l'application fonctionne et
+  pour t'envoyer les e&#8209;mails que tu as demandés. Aucun de ces services ne reçoit
+  de données pour faire sa propre publicité&nbsp;:</p>
+  <ul>
+    <li><strong>Google Cloud Translation</strong> (Google)&nbsp;: reçoit le texte que
+        tu traduis, en passant par notre serveur, pour le traduire. C'est son
+        service de traduction sous contrat, pas le traducteur gratuit du
+        web.</li>
+    <li><strong>LanguageTool</strong>&nbsp;: reçoit le texte que tu corriges
+        seulement si tu as activé la correction par internet et que le moteur de
+        ton PC ne démarre pas. Avec l'interrupteur désactivé, comme il l'est par
+        défaut, il ne reçoit rien.</li>
+    <li><strong>Stripe</strong> (Stripe Payments Europe, Irlande)&nbsp;: encaisse
+        l'abonnement Premium et agit comme vendeur de cet achat, donc il traite
+        ton e&#8209;mail, ton pays, ta carte et tes factures <strong>en tant que
+        responsable du traitement à part entière</strong>, selon sa propre
+        <a href="https://stripe.com/fr/privacy" target="_blank"
+        rel="noopener">politique de confidentialité</a>. Nous ne recevons pas et
+        ne gardons pas ton numéro de carte. Stripe nous signale tes
+        souscriptions, tes renouvellements et tes résiliations pour que Premium
+        s'active et se désactive sur ton compte.</li>
+    <li><strong>Discord</strong>&nbsp;: seulement si tu connectes ton Discord depuis
+        les Réglages. Discord nous donne ton identifiant et ton nom
+        d'utilisateur, et notre bot ajoute ou retire ton rôle sur le serveur
+        Discord d'AllChat. Nous n'envoyons à Discord ni ton e&#8209;mail ni rien de
+        ton compte.</li>
+    <li><strong>TikTok, YouTube, Instagram et X</strong>&nbsp;: seulement si tu
+        cliques sur l'icône d'un de nos comptes sur ce site, qui ouvre sa page
+        sur ce réseau. Ce qui s'y passe dépend de la politique de
+        confidentialité de chacun. Au chargement du site, rien ne leur est
+        demandé&nbsp;: les icônes, comme le badge du Microsoft Store, sont
+        enregistrées sur allchat.es.</li>
+    <li><strong>Resend</strong>&nbsp;: envoie l'e&#8209;mail avec ton lien de connexion,
+        celui avec le lien pour installer AllChat sur ton PC si tu le demandes
+        depuis ton téléphone, et ceux sur les offres et les nouveautés
+        d'AllChat si tu as dit oui. Pour ça, il a besoin de ton adresse.</li>
+    <li><strong>Google Agenda</strong>&nbsp;: seulement sur Android et seulement si
+        tu appuies sur «&nbsp;Remind me tonight&nbsp;» («&nbsp;Rappelle-le-moi ce soir&nbsp;»). Il
+        s'ouvre avec le rappel déjà écrit pour que tu l'enregistres. Nous ne lui
+        envoyons rien de toi.</li>
+    <li><strong>Hetzner</strong>&nbsp;: c'est là que se trouve notre serveur, en
+        Allemagne (Union européenne).</li>
+    <li><strong>Cloudflare</strong>&nbsp;: sert ce site et voit l'adresse IP de ceux
+        qui le visitent.</li>
+    <li><strong>GitHub</strong>&nbsp;: héberge le canal depuis lequel AllChat
+        télécharge ses mises à jour, donc il voit l'IP de ton appareil quand
+        AllChat vérifie s'il y a une nouvelle version.</li>
+  </ul>
+
+  <h2>Base légale</h2>
+  <p>Nous traitons tes données parce qu'elles sont nécessaires pour te fournir
+  le service que tu nous as demandé (article 6.1.b du RGPD)&nbsp;: sans ton e&#8209;mail,
+  il n'y a pas de compte, et sans compte, il n'y a ni progression à garder ni
+  premium à reconnaître. Les données de ton abonnement Premium sont aussi
+  nécessaires au contrat (6.1.b)&nbsp;: sans elles, nous ne saurions pas à qui
+  activer Premium ni à qui rembourser un paiement. L'adresse IP des tentatives
+  de connexion, nous la traitons au titre de notre intérêt légitime à protéger
+  le service contre les abus (article 6.1.f).</p>
+  <p>Nous ne t'envoyons des e&#8209;mails sur les offres et les nouveautés d'AllChat
+  que si tu nous donnes ton consentement (article 6.1.a du RGPD et article 21 de
+  la LSSI, la loi espagnole sur les services en ligne). Si tu ne nous as rien
+  dit, c'est non. Tu peux retirer ton consentement quand tu veux dans
+  Réglages &gt; Premium &gt; Ton compte ou avec le lien de désinscription présent dans chacun de ces
+  e&#8209;mails. Dire non, ou arrêter plus tard, ne change rien à ton compte ni à
+  AllChat. L'e&#8209;mail avec le lien de connexion et ceux du paiement ne sont pas de
+  la publicité et tu les reçois quand même.</p>
+
+  <h2>Tes droits</h2>
+  <p>Tu peux exercer à tout moment tes droits d'accès, de rectification,
+  d'effacement, de limitation du traitement, de portabilité et d'opposition. Écris à
+  <a href="mailto:hola@allchat.es">hola@allchat.es</a> depuis l'e&#8209;mail de ton
+  compte et nous nous en occupons.</p>
+  <p>Effacer ton compte efface ton e&#8209;mail, ta progression et tes sessions de
+  notre serveur. Dans les sauvegardes que nous avions déjà faites, il peut rester
+  jusqu'à 12 mois, la durée de la plus ancienne avant qu'elle ne s'efface toute
+  seule. Ce qu'AllChat a appris de toi, nous n'avons pas besoin de
+  l'effacer&nbsp;: nous ne l'avons jamais eu, c'est sur ton PC et tu l'effaces
+  toi-même depuis les Réglages.</p>
+  <p>Si tu penses que nous n'avons pas bien fait les choses, tu peux déposer une
+  réclamation auprès de
+  l'<a href="https://www.aepd.es" target="_blank" rel="noopener">Agence
+  espagnole de protection des données</a> (<span lang="es">Agencia Española de
+  Protección de Datos</span>, AEPD), qui est l'autorité de protection des
+  données en Espagne.</p>
+
+  <h2>Mineurs</h2>
+  <p>AllChat ne s'adresse pas aux mineurs de moins de 14&nbsp;ans et nous ne
+  recueillons pas sciemment de données de personnes de cet âge.</p>
+
+  <h2>Modifications de cette politique</h2>
+  <p>Si nous changeons quelque chose d'important, nous changerons la date
+  ci-dessus et nous l'annoncerons dans les Nouveautés de l'application. AllChat
+  est en bêta et grandit vite&nbsp;: quand une nouvelle fonction touche à des
+  données, cette page est mise à jour avant que la fonction n'arrive sur ton
+  ordinateur.</p>
+
+  <footer>
+    <p>AllChat &middot; <a href="/en">allchat.es</a> &middot;
+    <a href="mailto:hola@allchat.es">hola@allchat.es</a> &middot;
+    <a href="/terms" hreflang="en">Conditions (en anglais)</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
